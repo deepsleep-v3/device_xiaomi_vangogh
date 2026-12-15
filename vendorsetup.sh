@@ -14,6 +14,6 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 
     # 给底层解密库最高权限 (777)
     SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    find "$SCRIPT_DIR/recovery/root" -type f -exec chmod 777 {} \; 2>/dev/null
-    find "$SCRIPT_DIR/recovery/root" -type d -exec chmod 777 {} \; 2>/dev/null
+    find "$SCRIPT_DIR/recovery/root" -type f -exec chmod 777 {} \; 
+    find "$SCRIPT_DIR/recovery/root" -type d -exec chmod 777 {} \;
 fi
