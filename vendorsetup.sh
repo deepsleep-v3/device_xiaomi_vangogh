@@ -1,6 +1,7 @@
 #!/bin/bash
 FDEVICE="vangogh"
-if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
+
+if [ "${1:-}" = "$FDEVICE" ] || [ "${FOX_BUILD_DEVICE:-}" = "$FDEVICE" ]; then
     export OF_MAINTAINER="deepsleep-v3"
     export OF_SCREEN_H=2400
     export OF_STATUS_H=69
@@ -11,9 +12,7 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
     export OF_QUICK_BACKUP_LIST="/boot;/data;"
     export OF_USE_GREEN_LED=0
     export OF_KEEP_DM_VERITY=1
-
-    # 给底层解密库最高权限 (777)
-    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-    find "$SCRIPT_DIR/recovery/root" -type f -exec chmod 777 {} \; 
-    find "$SCRIPT_DIR/recovery/root" -type d -exec chmod 777 {} \;
 fi
+
+# 保证脚本永远以 0 退出，不拖累 source 它的 envsetup.sh
+true
